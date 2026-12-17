@@ -87,12 +87,6 @@ All notebooks are run from the `notebooks/` folder; they share `notebooks/result
 | baselines | random forest / XGBoost on Morgan fingerprints (radius 2, 1024 bits), RDKit descriptors, both, one-hot segment identity, or the repeat numbers only (the first four combined with the repeat numbers); hyperparameters by randomized search (8 iterations) with 3-fold cross-validation grouped by segment pair inside the training set |
 | metrics | Pearson, Spearman, MAE, RMSE on the unclipped predictions; screening metrics with hits defined as class ≥ 3 |
 
-## Notes and known limitations
-
-- The network is **not rotation-invariant**; notebook 02 §8 quantifies the sensitivity to 180° rotations of the input grid.
-- Conformers are force-field structures of isolated segments, not molecular-dynamics trajectories.
-- The output is an uncalibrated score on the scale of the class index; it is meant for ranking.
-- Repetitions share training data and are therefore not independent; paired differences on identical splits are reported in the paper.
 
 
 ## License and citation
