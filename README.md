@@ -1,21 +1,19 @@
 # polymer-voxel-cnn
 
-Code for **[TODO: paper title]** ([TODO: authors], *Journal of Cheminformatics*, [TODO: year/DOI]).
+Code for **Predicting Polymer Drug Delivery Efficiency Using 3D Molecular Structures and Deep Learning** (S.Lee et al, *Journal of Cheminformatics*).
 
 A two-branch 3D convolutional neural network predicts the in-vitro mRNA transfection class (0–4) of cationic amphiphilic polyaspartamide polymers from voxel representations of force-field conformers of their cationic and hydrophobic segments. The repository contains the code for the voxelization, the CNN, the baseline models, the split generation, the evaluation (correlation/error metrics and screening metrics), the conformer-sampling analysis, the rotation-sensitivity analysis and the in-vivo correlation analysis.
 
 ## Data availability — please read first
 
-The polymer library (chemical structures of the cationic and hydrophobic segments and their measured activities) is proprietary to [TODO: company name] and **is not distributed with this repository**. Voxel grids, conformers, fingerprints and descriptors are not distributed either, because they allow the structures to be reconstructed. Consequently the numerical results of the paper cannot be regenerated from this repository alone. What is provided:
+The polymer library (chemical structures of the cationic and hydrophobic segments and their measured activities) is proprietary to BreezeBio.Inc and **is not distributed with this repository**. Voxel grids, conformers, fingerprints and descriptors are not distributed either, because they allow the structures to be reconstructed. Consequently the numerical results of the paper cannot be regenerated from this repository alone. What is provided:
 
 | item | status |
 |---|---|
 | all code (voxelization, CNN, baselines, splits, metrics, figures/tables, in-vivo statistics) | this repository |
 | `data/toy_polymers.csv` — a **synthetic** table in the same format (arbitrary small molecules as segments, random repeat numbers, *simulated* activities), generator `data/make_toy_data.py` | this repository; runs the full pipeline end-to-end, but its results are meaningless chemically and unrelated to the paper |
-| [TODO, after approval by the company: anonymized polymer table (segment identifiers instead of structures, repeat numbers, measured classes, in-vivo GFP+ fractions), split indices, per-polymer predictions and per-repetition metrics] | [TODO: location, e.g. `data/` or Additional file 1 / Zenodo DOI] |
 | structure data (SMILES) of the polymer library | not available (commercial confidentiality) |
 
-[TODO: access statement agreed with the journal, e.g. conditions for requesting the structure data.]
 
 > **If you run the code on the proprietary library:** some intermediate files contain segment SMILES (`results/segment_descriptors_*.csv`, `results/segment_bank_diagnostics.csv`, the voxel-bank cache `results/voxel_bank_*.npz`, `conf_results/`). They are excluded by `.gitignore`; do not commit or share them, and clear notebook outputs before committing (e.g. with `nbstripout`).
 
@@ -44,7 +42,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-A GPU is recommended for notebook 02 (the segment bank of the real library needs several GB of memory). Smoke-tested with Python 3.13, RDKit 2026.09.3, PyTorch 2.15, XGBoost 3.4.1 and scikit-learn 1.9.1. **[TODO: add the versions used for the results in the paper]**
+A GPU is recommended for notebook 02 (the segment bank of the real library needs several GB of memory). Smoke-tested with Python 3.13, RDKit 2026.09.3, PyTorch 2.15, XGBoost 3.4.1 and scikit-learn 1.9.1. 
 
 ## Input format
 
@@ -96,15 +94,9 @@ All notebooks are run from the `notebooks/` folder; they share `notebooks/result
 - The output is an uncalibrated score on the scale of the class index; it is meant for ranking.
 - Repetitions share training data and are therefore not independent; paired differences on identical splits are reported in the paper.
 
-## Not yet included
-
-**[TODO before release — decide whether to add, then delete this section]**
-- code that generated the ensemble predictions and the inter-model range (confident flag) used in the in-vivo analysis (`src/invivo_analysis.py` takes the resulting table as input);
-- the experiment comparing 10, 30 and 50 conformations per segment (Figure 5e);
-- plotting code for Figure 4.
 
 ## License and citation
 
-Code: MIT License (see `LICENSE`) **[TODO: confirm the license with the company]**. If you use this code, please cite **[TODO: citation / DOI]**.
+Code: MIT License (see `LICENSE`). If you use this code, please cite **citation**.
 
-Contact: [TODO: corresponding author, e-mail]
+Contact: 1st Author Sangyeon Lee (sangyeonlee@catholic.ac.kr), Corresponding Author Seyeor Yoon (syoon@breezebio.com)
