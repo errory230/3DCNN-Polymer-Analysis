@@ -1,20 +1,18 @@
 # polymer-voxel-cnn
 
-Code for **Predicting Polymer Drug Delivery Efficiency Using 3D Molecular Structures and Deep Learning** (S.Lee et al, *Journal of Cheminformatics*).
+Code for **Predicting Polymer Drug Delivery Efficiency Using 3D Molecular Structures and Deep Learning** 
+(S.Lee et al, *Journal of Cheminformatics*).
 
 A two-branch 3D convolutional neural network predicts the in-vitro mRNA transfection class (0–4) of cationic amphiphilic polyaspartamide polymers from voxel representations of force-field conformers of their cationic and hydrophobic segments. The repository contains the code for the voxelization, the CNN, the baseline models, the split generation, the evaluation (correlation/error metrics and screening metrics), the conformer-sampling analysis, the rotation-sensitivity analysis and the in-vivo correlation analysis.
 
-## Data availability — please read first
-
+## Data availability
 The polymer library (chemical structures of the cationic and hydrophobic segments and their measured activities) is proprietary to BreezeBio.Inc and **is not distributed with this repository**. Voxel grids, conformers, fingerprints and descriptors are not distributed either, because they allow the structures to be reconstructed. Consequently the numerical results of the paper cannot be regenerated from this repository alone. What is provided:
 
 | item | status |
 |---|---|
 | all code (voxelization, CNN, baselines, splits, metrics, figures/tables, in-vivo statistics) | this repository |
-| `data/toy_polymers.csv` — a **synthetic** table in the same format (arbitrary small molecules as segments, random repeat numbers, *simulated* activities), generator `data/make_toy_data.py` | this repository; runs the full pipeline end-to-end, but its results are meaningless chemically and unrelated to the paper |
+| `data/toy_polymers.csv` — a *synthetic* table in the same format (arbitrary small molecules as segments, random repeat numbers, *simulated* activities), generator `data/make_toy_data.py` | this repository; runs the full pipeline end-to-end, but its results are meaningless chemically and unrelated to the paper |
 | structure data (SMILES) of the polymer library | not available (commercial confidentiality) |
-
-
 
 
 ## Repository layout
