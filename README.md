@@ -15,7 +15,7 @@ The polymer library (chemical structures of the cationic and hydrophobic segment
 | structure data (SMILES) of the polymer library | not available (commercial confidentiality) |
 
 
-> **If you run the code on the proprietary library:** some intermediate files contain segment SMILES (`results/segment_descriptors_*.csv`, `results/segment_bank_diagnostics.csv`, the voxel-bank cache `results/voxel_bank_*.npz`, `conf_results/`). They are excluded by `.gitignore`; do not commit or share them, and clear notebook outputs before committing (e.g. with `nbstripout`).
+
 
 ## Repository layout
 
